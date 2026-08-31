@@ -1,13 +1,13 @@
 import { Grid, Box, Text } from "@chakra-ui/react";
 
-const stats = [
-  { label: "Feels Like", value: "64°" },
-  { label: "Humidity", value: "46%" },
-  { label: "Wind", value: "9 mph" },
-  { label: "Precipitation", value: "0 in" },
-];
-
-function StatsRow() {
+function StatsRow({ dataT, isErrorT, isLoadingT }) {
+  console.log(dataT,"data")
+  const stats = [
+    { label: "Feels Like", value: dataT?.current?.apparent_temperature },
+    { label: "Humidity", value: dataT?.current?.relative_humidity_2m },
+    { label: "Wind", value: dataT?.current?.wind_speed_10m },
+    { label: "Precipitation", value: dataT?.current?.precipitation },
+  ];
   return (
     <Grid templateColumns="repeat(4, 1fr)" gap={4}>
       {stats.map((stat, i) => (

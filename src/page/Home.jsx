@@ -15,12 +15,21 @@ import StatsRow from "../components/StatsRow";
 import MainWeatherCard from "../components/MainWeatherCard";
 import { useGetGeo } from "../Api/Geographical/Geo";
 import { useEffect, useState } from "react";
+import { useGetTep } from "../Api/TempApi/Temp";
 
 function Home() {
   const [name, setname] = useState("");
   const { data, isError, isLoading } = useGetGeo({ name });
   const [open, setOpen] = useState(false);
-
+  const [chose, setChose] = useState(null);
+  const {
+    data: dataT,
+    isError: isErrorT,
+    isLoading: isLoadingT,
+  } = useGetTep({
+    longitude: chose?.longitude,
+    latitude: chose?.latitude,
+  });
   const { collection, set } = useListCollection({
     initialItems: [],
     itemToString: (item) => item.name,
@@ -88,7 +97,11 @@ function Home() {
                   )}
 
                   {collection.items.map((item) => (
-                    <Combobox.Item item={item} key={item.id}>
+                    <Combobox.Item
+                      item={item}
+                      key={item.id}
+                      onClick={() => setChose(item)}
+                    >
                       {`${item.country} - ${item.name}`}
                       <Combobox.ItemIndicator />
                     </Combobox.Item>
@@ -121,7 +134,11 @@ function Home() {
         >
           <VStack flex="2" gap={6} width="100%" align="stretch">
             <MainWeatherCard />
-            <StatsRow />
+            <StatsRow
+              dataT={dataT}
+              isErrorT={isErrorT}
+              isLoadingT={isLoadingT}
+            />
             <DailyForecast />
           </VStack>
 
